@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17365d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317365d'/%3E%3Cpath d='M14 42h36v8H14zm6-26h24l4 22H16z' fill='%23fff'/%3E%3C/svg%3E">
+  <title>Chantier Civil — Calculs & Devis</title>
+  <style>
+    :root{--navy:#17365d;--blue:#2463a6;--bg:#f3f6fa;--card:#fff;--ink:#172536;--muted:#65758a;--line:#dce4ee;--gold:#f4b183;--green:#dff2e3;--red:#a12a2a}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+    header{background:linear-gradient(135deg,#17365d,#245d91);color:#fff;padding:22px 18px 20px;border-radius:0 0 22px 22px}
+    header h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:#dbe8f5;font-size:13px}
+    main{max-width:900px;margin:auto;padding:14px 14px 90px}
+    .tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px;scrollbar-width:none}.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:30px;padding:9px 13px;font-weight:650}
+    .tabs button.active{background:var(--navy);color:white;border-color:var(--navy)}
+    .panel{display:none}.panel.active{display:block}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 12px;box-shadow:0 3px 12px #17365d0b}
+    h2{font-size:18px;margin:0 0 10px;color:var(--navy)}h3{font-size:15px;margin:12px 0 7px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    label{display:block;font-size:12px;font-weight:650;color:var(--muted);margin:0 0 4px}
+    input,select{width:100%;border:1px solid #cbd6e2;border-radius:10px;padding:11px 10px;font:inherit;background:#fff;color:var(--ink);min-width:0}
+    input:focus,select:focus{outline:2px solid #9cc4eb;border-color:var(--blue)}
+    .field{margin-bottom:10px}.full{grid-column:1/-1}
+    button.primary{background:var(--blue);color:#fff;border:0;border-radius:11px;padding:11px 14px;font-weight:700;width:100%;margin-top:5px}
+    button.secondary{background:#eaf1f8;color:var(--navy);border:0;border-radius:10px;padding:9px 12px;font-weight:650}
+    .result{background:#edf5fc;border-radius:12px;padding:12px;margin-top:12px}
+    .result strong{font-size:20px;color:var(--navy);display:block}
+    .small{font-size:12px;color:var(--muted)}.warning{background:#fff5e8;border-left:4px solid #d68a2b;padding:11px;border-radius:9px;font-size:12px;color:#65451d;margin-top:10px}
+    .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.kpi{background:#f0f5fa;border-radius:12px;padding:12px}.kpi b{display:block;color:var(--navy);font-size:18px}
+    table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 5px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted)}
+    .item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+    .item:last-child{border:0}.item b{display:block}.item span{font-size:12px;color:var(--muted)}
+    .bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;backdrop-filter:blur(12px)}
+    .bottom button{max-width:900px;width:100%;border:0;background:var(--navy);color:white;padding:12px;border-radius:12px;font-weight:700}
+    .empty{color:var(--muted);font-size:13px;padding:8px 0}
+    @media(min-width:650px){main{padding-top:22px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <header><h1>Chantier Civil</h1><p>Calculs de chantier • Métrés • Devis • Suivi — FCFA (XOF)</p></header>
+  <main>
+    <div class="tabs" id="tabs">
+      <button class="active" data-tab="home">Accueil</button><button data-tab="estimate">Métré & devis</button><button data-tab="concrete">Béton</button><button data-tab="steel">Acier</button><button data-tab="masonry">Maçonnerie</button><button data-tab="earth">Terrassement</button><button data-tab="road">Routes</button><button data-tab="labor">Main-d’œuvre</button><button data-tab="budget">Suivi budget</button>
+    </div>
+
+    <section id="home" class="panel active">
+      <div class="card"><h2>Tableau de bord</h2><p class="small">Un outil de calcul pratique pour les bâtiments, routes et ouvrages de génie civil. Les montants sont exprimés en FCFA.</p>
+        <div class="kpis"><div class="kpi"><span class="small">Lignes de devis</span><b id="count">0</b></div><div class="kpi"><span class="small">Total devis HT</span><b id="homeTotal">0 FCFA</b></div><div class="kpi"><span class="small">Postes suivis</span><b id="budgetCount">0</b></div><div class="kpi"><span class="small">Devise</span><b>XOF</b></div></div>
+      </div>
+      <div class="card"><h2>Modules disponibles</h2>
+        <div class="item"><div><b>Métré et devis</b><span>Quantités, prix unitaires, total HT/TTC</span></div>📐</div><div class="item"><div><b>Béton</b><span>Volume et estimation des constituants</span></div>🧱</div><div class="item"><div><b>Acier</b><span>Longueur, poids théorique et coût</span></div>🔩</div><div class="item"><div><b>Maçonnerie</b><span>Surfaces, blocs, coût</span></div>🏠</div><div class="item"><div><b>Terrassement et routes</b><span>Volumes, foisonnement et couches routières</span></div>🚧</div><div class="item"><div><b>Suivi chantier</b><span>Main-d’œuvre, dépenses et écarts</span></div>📊</div>
+      </div>
+      <div class="warning"><b>Limite importante :</b> cette version réalise des métrés et estimations. Elle ne dimensionne pas automatiquement les structures porteuses. Fondations, poutres, poteaux, dalles, chaussées et ouvrages doivent être calculés et vérifiés selon les normes applicables, les plans, les charges et l’étude géotechnique par un ingénieur compétent.</div>
+    </section>
+
+    <section id="estimate" class="panel"><div class="card"><h2>Métré & devis</h2>
+      <div class="grid"><div class="field full"><label>Désignation</label><input id="eName" placeholder="Ex. Béton de propreté"></div><div class="field"><label>Unité</label><select id="eUnit"><option>m³</option><option>m²</option><option>ml</option><option>u</option><option>kg</option><option>forfait</option></select></div><div class="field"><label>Quantité</label><input id="eQty" type="number" min="0" step="any" placeholder="0"></div><div class="field"><label>Prix unitaire (FCFA)</label><input id="ePrice" type="number" min="0" step="any" placeholder="0"></div><div class="field"><label>TVA (%)</label><input id="vat" type="number" min="0" step="any" value="0"></div></div>
+      <button class="primary" onclick="addEstimate()">Ajouter au devis</button><div id="estimateList"></div><div class="result"><span class="small">Total HT</span><strong id="totalHT">0 FCFA</strong><span class="small" id="totalTTC">Total TTC : 0 FCFA</span></div><button class="secondary" onclick="clearEstimates()">Vider le devis</button>
+    </div></section>
+
+    <section id="concrete" class="panel"><div class="card"><h2>Calcul de béton</h2><div class="grid">
+      <div class="field"><label>Longueur (m)</label><input id="cL" type="number" step="any" value="5"></div><div class="field"><label>Largeur (m)</label><input id="cW" type="number" step="any" value="4"></div><div class="field"><label>Épaisseur / hauteur (m)</label><input id="cH" type="number" step="any" value="0.12"></div><div class="field"><label>Nombre d’éléments</label><input id="cN" type="number" step="any" value="1"></div><div class="field"><label>Ciment (kg/m³)</label><input id="cCement" type="number" value="350"></div><div class="field"><label>Sable (m³/m³ béton)</label><input id="cSand" type="number" step="any" value="0.45"></div><div class="field"><label>Gravier (m³/m³ béton)</label><input id="cGravel" type="number" step="any" value="0.8"></div><div class="field"><label>Eau (L/m³)</label><input id="cWater" type="number" value="175"></div>
+    </div><button class="primary" onclick="calcConcrete()">Calculer</button><div class="result" id="concreteResult">Renseigne les dimensions puis calcule.</div><div class="warning">Dosages fournis à titre d’estimation uniquement. Le dosage réel dépend de la classe de béton, des granulats, de l’exposition, de la consistance et des spécifications du projet. Faire valider la formulation par essais/contrôle.</div></div></section>
+
+    <section id="steel" class="panel"><div class="card"><h2>Poids des armatures</h2><div class="grid"><div class="field"><label>Diamètre (mm)</label><select id="sDia"><option>6</option><option>8</option><option selected>10</option><option>12</option><option>14</option><option>16</option><option>20</option><option>25</option><option>32</option></select></div><div class="field"><label>Longueur d’une barre (m)</label><input id="sLength" type="number" value="12" step="any"></div><div class="field"><label>Nombre de barres</label><input id="sCount" type="number" value="10"></div><div class="field"><label>Prix au kg (FCFA)</label><input id="sPrice" type="number" value="0"></div><div class="field"><label>Pertes (%)</label><input id="sLoss" type="number" value="5"></div></div><button class="primary" onclick="calcSteel()">Calculer le poids et le coût</button><div class="result" id="steelResult"></div><p class="small">Formule du poids linéique théorique : d² / 162 (kg/m), avec d en mm. Vérifier les masses nominales du fournisseur.</p></div></section>
+
+    <section id="masonry" class="panel"><div class="card"><h2>Maçonnerie</h2><div class="grid"><div class="field"><label>Longueur du mur (m)</label><input id="mL" type="number" value="5" step="any"></div><div class="field"><label>Hauteur (m)</label><input id="mH" type="number" value="3" step="any"></div><div class="field"><label>Ouvertures à déduire (m²)</label><input id="mOpen" type="number" value="0" step="any"></div><div class="field"><label>Longueur bloc (m)</label><input id="mBL" type="number" value="0.4" step="any"></div><div class="field"><label>Hauteur bloc (m)</label><input id="mBH" type="number" value="0.2" step="any"></div><div class="field"><label>Pertes (%)</label><input id="mLoss" type="number" value="5"></div><div class="field"><label>Prix d’un bloc (FCFA)</label><input id="mPrice" type="number" value="0"></div></div><button class="primary" onclick="calcMasonry()">Calculer</button><div class="result" id="masonryResult"></div><p class="small">Le calcul porte sur les blocs uniquement. Mortier, chaînages, linteaux et accessoires sont à métrer séparément.</p></div></section>
+
+    <section id="earth" class="panel"><div class="card"><h2>Terrassement</h2><div class="grid"><div class="field"><label>Longueur (m)</label><input id="tL" type="number" value="10" step="any"></div><div class="field"><label>Largeur (m)</label><input id="tW" type="number" value="5" step="any"></div><div class="field"><label>Profondeur (m)</label><input id="tD" type="number" value="1" step="any"></div><div class="field"><label>Nombre</label><input id="tN" type="number" value="1"></div><div class="field"><label>Foisonnement (%)</label><input id="tSwell" type="number" value="25"></div><div class="field"><label>Transport (FCFA/m³ foisonné)</label><input id="tPrice" type="number" value="0"></div></div><button class="primary" onclick="calcEarth()">Calculer</button><div class="result" id="earthResult"></div><div class="warning">Le coefficient de foisonnement et les conditions de réemploi/compactage doivent être déterminés selon la nature du sol et les essais géotechniques.</div></div></section>
+
+    <section id="road" class="panel"><div class="card"><h2>Quantités des couches de chaussée</h2><div class="grid"><div class="field"><label>Longueur de route (m)</label><input id="rL" type="number" value="1000"></div><div class="field"><label>Largeur (m)</label><input id="rW" type="number" value="7"></div><div class="field"><label>Couche (grave/latérite/enrobé…)</label><input id="rName" value="Couche de base"></div><div class="field"><label>Épaisseur compactée (cm)</label><input id="rH" type="number" value="20"></div><div class="field"><label>Coefficient de correction (%)</label><input id="rFactor" type="number" value="0"></div><div class="field"><label>Prix unitaire (FCFA/m³)</label><input id="rPrice" type="number" value="0"></div></div><button class="primary" onclick="calcRoad()">Calculer la quantité</button><div class="result" id="roadResult"></div><p class="small">Volume géométrique basé sur l’épaisseur compactée. La conversion en tonnage nécessite la masse volumique validée du matériau et les spécifications de compactage.</p></div></section>
+
+    <section id="labor" class="panel"><div class="card"><h2>Main-d’œuvre</h2><div class="grid"><div class="field"><label>Métier / équipe</label><input id="lName" placeholder="Ex. Maçons"></div><div class="field"><label>Effectif</label><input id="lN" type="number" value="4"></div><div class="field"><label>Coût journalier/personne (FCFA)</label><input id="lCost" type="number" value="5000"></div><div class="field"><label>Durée (jours)</label><input id="lDays" type="number" value="5"></div></div><button class="primary" onclick="addLabor()">Ajouter l’équipe</button><div id="laborList"></div><div class="result"><span class="small">Total main-d’œuvre</span><strong id="laborTotal">0 FCFA</strong></div></div></section>
+
+    <section id="budget" class="panel"><div class="card"><h2>Suivi du budget chantier</h2><div class="grid"><div class="field"><label>Poste</label><input id="bName" placeholder="Ex. Matériaux"></div><div class="field"><label>Budget prévu (FCFA)</label><input id="bPlanned" type="number"></div><div class="field"><label>Dépenses réelles (FCFA)</label><input id="bActual" type="number"></div></div><button class="primary" onclick="addBudget()">Ajouter le poste</button><div id="budgetList"></div><div class="result" id="budgetTotal"></div></div></section>
+  </main>
+  <div class="bottom"><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div>
+
+  <script>
+    const money=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Number(n)||0)+' FCFA';
+    const num=id=>Number(document.getElementById(id).value)||0;
+    let estimates=[],labors=[],budgets=[];
+    function save(){try{localStorage.setItem('chantierCivilData',JSON.stringify({estimates,labors,budgets}))}catch(e){}}
+    function load(){try{let d=JSON.parse(localStorage.getItem('chantierCivilData')||'{}');estimates=d.estimates||[];labors=d.labors||[];budgets=d.budgets||[]}catch(e){}renderAll()}
+    document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')});
+    function addEstimate(){let name=document.getElementById('eName').value.trim(),q=num('eQty'),p=num('ePrice');if(!name||q<=0||p<0){alert('Saisis une désignation et une quantité positive.');return}estimates.push({name,unit:document.getElementById('eUnit').value,q,p});save();renderEstimates();document.getElementById('eName').value=''}
+    function renderEstimates(){let el=document.getElementById('estimateList');el.innerHTML=estimates.length?'':'<p class="empty">Aucune ligne pour le moment.</p>';estimates.forEach((x,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<div><b>${escapeHtml(x.name)}</b><span>${x.q} ${x.unit} × ${money(x.p)}</span></div><b>${money(x.q*x.p)}</b><button class="secondary" onclick="removeEstimate(${i})">×</button>`;el.appendChild(d)});let ht=estimates.reduce((a,x)=>a+x.q*x.p,0),ttc=ht*(1+num('vat')/100);document.getElementById('totalHT').textContent=money(ht);document.getElementById('totalTTC').textContent='Total TTC : '+money(ttc);document.getElementById('homeTotal').textContent=money(ht);document.getElementById('count').textContent=estimates.length}
+    function removeEstimate(i){estimates.splice(i,1);save();renderEstimates()}function clearEstimates(){if(confirm('Vider toutes les lignes du devis ?')){estimates=[];save();renderEstimates()}}
+    function calcConcrete(){let v=num('cL')*num('cW')*num('cH')*num('cN');let c=v*num('cCement'),s=v*num('cSand'),g=v*num('cGravel'),w=v*num('cWater');document.getElementById('concreteResult').innerHTML=`<strong>${v.toFixed(3)} m³ de béton</strong><p>Ciment : ${c.toFixed(1)} kg, soit environ ${Math.ceil(c/50)} sacs de 50 kg.<br>Sable : ${s.toFixed(2)} m³<br>Gravier : ${g.toFixed(2)} m³<br>Eau indicative : ${w.toFixed(0)} L</p>`}
+    function calcSteel(){let d=num('sDia'),len=num('sLength'),n=num('sCount'),loss=num('sLoss'),price=num('sPrice'),unit=d*d/162,base=unit*len*n,total=base*(1+loss/100);document.getElementById('steelResult').innerHTML=`<strong>${total.toFixed(2)} kg avec pertes</strong><p>Poids linéique : ${unit.toFixed(3)} kg/m<br>Poids sans pertes : ${base.toFixed(2)} kg<br>Coût estimatif : ${money(total*price)}</p>`}
+    function calcMasonry(){let area=Math.max(0,num('mL')*num('mH')-num('mOpen')),bl=num('mBL'),bh=num('mBH');if(!bl||!bh){alert('Dimensions du bloc invalides');return}let count=Math.ceil(area/(bl*bh)*(1+num('mLoss')/100));document.getElementById('masonryResult').innerHTML=`<strong>${area.toFixed(2)} m² de mur net</strong><p>Blocs estimés : ${count} unités<br>Coût estimatif des blocs : ${money(count*num('mPrice'))}</p>`}
+    function calcEarth(){let v=num('tL')*num('tW')*num('tD')*num('tN'),sw=v*(1+num('tSwell')/100);document.getElementById('earthResult').innerHTML=`<strong>${v.toFixed(2)} m³ en place</strong><p>Volume foisonné : ${sw.toFixed(2)} m³<br>Coût transport estimé : ${money(sw*num('tPrice'))}</p>`}
+    function calcRoad(){let area=num('rL')*num('rW'),v=area*num('rH')/100,adj=v*(1+num('rFactor')/100);document.getElementById('roadResult').innerHTML=`<strong>${adj.toFixed(2)} m³ de ${escapeHtml(document.getElementById('rName').value||'matériau')}</strong><p>Surface : ${area.toFixed(2)} m²<br>Volume géométrique : ${v.toFixed(2)} m³<br>Volume avec correction : ${adj.toFixed(2)} m³<br>Coût indicatif : ${money(adj*num('rPrice'))}</p>`}
+    function addLabor(){let name=document.getElementById('lName').value.trim()||'Équipe',cost=num('lN')*num('lCost')*num('lDays');labors.push({name,cost});save();renderLabor()}
+    function renderLabor(){let el=document.getElementById('laborList');el.innerHTML='';labors.forEach((x,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<b>${escapeHtml(x.name)}</b><b>${money(x.cost)} <button class="secondary" onclick="labors.splice(${i},1);save();renderLabor()">×</button></b>`;el.appendChild(d)});document.getElementById('laborTotal').textContent=money(labors.reduce((a,x)=>a+x.cost,0))}
+    function addBudget(){let name=document.getElementById('bName').value.trim();if(!name){alert('Saisis un poste.');return}budgets.push({name,planned:num('bPlanned'),actual:num('bActual')});save();renderBudget()}
+    function renderBudget(){let el=document.getElementById('budgetList');el.innerHTML='';budgets.forEach((x,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<div><b>${escapeHtml(x.name)}</b><span>Prévu : ${money(x.planned)} • Réel : ${money(x.actual)}</span></div><b style="color:${x.planned-x.actual<0?'#a12a2a':'#176b3a'}">${money(x.planned-x.actual)}<button class="secondary" onclick="budgets.splice(${i},1);save();renderBudget()">×</button></b>`;el.appendChild(d)});let p=budgets.reduce((a,x)=>a+x.planned,0),a=budgets.reduce((a,x)=>a+x.actual,0);document.getElementById('budgetTotal').innerHTML=`<strong>Budget : ${money(p)}</strong><p>Dépenses : ${money(a)}<br>Écart restant : ${money(p-a)}<br>Taux consommé : ${p?((a/p)*100).toFixed(1):'0.0'} %</p>`;document.getElementById('budgetCount').textContent=budgets.length}
+    function renderAll(){renderEstimates();renderLabor();renderBudget()}
+    function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+    document.getElementById('vat').addEventListener('input',renderEstimates);load();
+  </script>
+</body>
+</html>
